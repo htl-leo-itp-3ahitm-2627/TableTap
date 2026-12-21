@@ -26,8 +26,9 @@ its author. The author fixes the findings and pushes again, which starts a new r
 - Take the issue number from the branch name, e.g. `(#14)` means issue 14. If there is none, ask.
 - Compare the diff with every point in the issue and run the CI steps from `.github/workflows/ci.yml`.
 - Post the result as a review comment on the pull request (`gh pr review <number> --comment`):
-  - Something is wrong: list each finding with file, line and how to fix it, most serious first.
-  - Everything is correct: write `Reviewed PR: everything is correct.`
+  - Something is wrong: one line per finding with file, line and how to fix it, most serious
+    first, at most 5. Only what matters, no nitpicks, praise or summaries.
+  - Everything is correct: write only `Reviewed PR: everything is correct.`
 - Never approve or merge a pull request, even if everything is correct. Adyan, Finn or Valentina
   merges it.
 - Start every review, comment, issue and pull request description you write with
