@@ -1,0 +1,34 @@
+# Pull request reviews
+
+Every change reaches `main` through a pull request that at least one other team member has approved.
+
+## What to check
+- **CI is green:** lint, format check and build pass.
+- **Purpose:** the change does what the linked issue asks for, and nothing unrelated.
+- **Readable code:** everyone on the team understands it, and it follows the rules in `CLAUDE.md`.
+- **No dead files:** no unused files, leftover code, temporary files or build output.
+- **Safe:** no secrets in the diff, SQL only with prepared statements.
+- **Tested:** the test plan in the description was carried out and fits the change.
+
+## How to review
+1. Read the linked issue, then the description, then the diff.
+2. Comment directly on the affected line: what is wrong, why, and how to fix it.
+3. Request changes if something has to be fixed before the merge, otherwise approve.
+4. The author fixes the findings and asks for another review.
+
+## For Claude and other agents
+- Take the issue number from the branch name, e.g. `(#14)` means issue 14. If there is none, ask.
+- Compare the diff with every point in the issue and run the CI steps from `.github/workflows/ci.yml`.
+- Post the result as a review comment on the pull request (`gh pr review <number> --comment`):
+  - Something is wrong: list each finding with file, line and how to fix it, most serious first.
+  - Everything is correct: write `Reviewed PR: everything is correct.`
+- Never approve or merge a pull request, even if everything is correct. A team member other than
+  the author approves it, then Adyan, Finn or Valentina merges it.
+- Start every review, comment, issue and pull request description you write with
+  `**Written by Claude**` (other agents use their own name), because GitHub shows the account
+  owner as the author.
+- When opening a pull request, fill in every section of `.github/pull_request_template.md`.
+- If every point of the issue is done, make sure the description contains `Closes #<number>`,
+  so that GitHub closes the issue on merge. If a point is missing, use `Refs #<number>` instead.
+- After the merge, check that the issue is closed. If it is still open although every point is
+  done, close it with `gh issue close <number>`. Never close it before the merge.
