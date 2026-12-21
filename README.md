@@ -155,7 +155,7 @@ Each milestone is a date by which a result can be checked with a plain yes or no
 
 ```text
 TableTap/
-├── .github/workflows/ci.yml    # CI: lint, format check, client build
+├── .github/workflows/          # CI (lint, format check, client build) and Claude review
 ├── biome.json                  # Biome lint + format configuration (client + server)
 ├── LICENSE                     # MIT license
 ├── PR-Review.md                # Review guidelines for pull requests
@@ -317,7 +317,7 @@ Detailed documentation (architecture, database, API, sprints, meeting notes) liv
 
 Before opening a pull request, make sure `pnpm lint` and `pnpm format:check` pass in both `client/` and `server/`, and `pnpm build` passes in `client/`. Use `pnpm format` to fix formatting. GitHub Actions runs the same checks on every push and pull request.
 
-Every pull request needs the approval of at least one other team member before it can be merged into `main`. What reviewers look for is described in [PR-Review.md](PR-Review.md).
+Claude reviews every pull request automatically. It can be merged into `main` once CI and the Claude review are green. What is checked is described in [PR-Review.md](PR-Review.md).
 
 ---
 

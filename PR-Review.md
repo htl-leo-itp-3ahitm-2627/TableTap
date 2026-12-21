@@ -1,6 +1,12 @@
 # Pull request reviews
 
-Every change reaches `main` through a pull request that at least one other team member has approved.
+Every change reaches `main` through a pull request. Claude reviews it automatically
+(`.github/workflows/claude-review.yml`) when it is opened and after every push. It can be merged once
+CI and the Claude review are green. An approval by another team member is optional, but recommended
+for larger changes.
+
+If Claude finds something that has to be fixed, the check fails and the pull request is assigned to
+its author. The author fixes the findings and pushes again, which starts a new review.
 
 ## What to check
 - **CI is green:** lint, format check and build pass.
@@ -22,8 +28,8 @@ Every change reaches `main` through a pull request that at least one other team 
 - Post the result as a review comment on the pull request (`gh pr review <number> --comment`):
   - Something is wrong: list each finding with file, line and how to fix it, most serious first.
   - Everything is correct: write `Reviewed PR: everything is correct.`
-- Never approve or merge a pull request, even if everything is correct. A team member other than
-  the author approves it, then Adyan, Finn or Valentina merges it.
+- Never approve or merge a pull request, even if everything is correct. Adyan, Finn or Valentina
+  merges it.
 - Start every review, comment, issue and pull request description you write with
   `**Written by Claude**` (other agents use their own name), because GitHub shows the account
   owner as the author.
