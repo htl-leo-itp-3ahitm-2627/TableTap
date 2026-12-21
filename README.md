@@ -302,7 +302,17 @@ Detailed documentation (architecture, database, API, sprints, meeting notes) liv
    ```bash
    git push origin feature/my-feature
    ```
-4. **Open a pull request** and briefly describe what changed and why.
+4. **Open a pull request** with a title in the same [Conventional Commits](https://www.conventionalcommits.org/) format, referencing the related issue. Briefly describe in the description what changed and why.
+
+   | Type | Example PR title |
+   | :--- | :--- |
+   | `feat` | `feat(server): add MySQL connection pool (#3)` |
+   | `fix` | `fix(client): correct cart total calculation (#21)` |
+   | `docs` | `docs(readme): add PR title examples (#14)` |
+   | `refactor` | `refactor(server): extract order status into enum (#9)` |
+   | `test` | `test(server): add unit tests for order service (#9)` |
+   | `chore` | `chore(client): bump pnpm dependencies` |
+   | `ci` | `ci: add server build step to workflow` |
 
 Before opening a pull request, make sure `pnpm lint` and `pnpm format:check` pass in both `client/` and `server/`, and `pnpm build` passes in `client/`. Use `pnpm format` to fix formatting. GitHub Actions runs the same checks on every push and pull request.
 
