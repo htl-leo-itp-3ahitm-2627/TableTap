@@ -31,8 +31,6 @@ coverage/
 
 # Claude Code / AI tooling
 .claude/
-CLAUDE.md
-AGENTS.md
 .claude-flow/
 .swarm/
 .hive-mind/
