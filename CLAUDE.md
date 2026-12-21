@@ -97,5 +97,8 @@ Never bypass or disable checks.
 - Include the issue number if there is an issue. Never invent a number.
 - A commit contains only one coherent change.
 
+## Pull requests
+Read and follow `PR-Review.md` before you open or review a pull request, and after it is merged.
+
 ## Definition of done
 `lint` and `format:check` pass in the changed projects, and `build` passes in the client as well.
